@@ -177,6 +177,10 @@ EXIT (sell to close the entire option position) — ANY triggers it:
   option into an equity position if a run is ever missed.
 - Earnings-proximity close (either side): an earnings date is now scheduled
   within the next 5 calendar days on a position you already hold.
+- Take-profit (either side): the contract's current bid x 100 is at least
+  **2x the average cost per contract** (`average_price` from
+  `get_option_positions`). This locks in a doubled premium instead of
+  waiting for the signal to reverse, which can hand most of the gain back.
 
 HOLD otherwise.
 
@@ -274,7 +278,9 @@ file.
 7. For surviving BUY candidates (subject to the position/order limits above):
    run strike & expiration selection. Mark SKIP_NO_CONTRACT if nothing
    qualifies.
-8. For every EXIT-triggered position: call `get_option_quotes`, then
+8. For every held position, call `get_option_quotes` and check the
+   take-profit trigger against `average_price`. For every EXIT-triggered
+   position: use that quote (refresh it if it is stale), then
    `review_option_order` (sell to close, limit at bid), print the review,
    then `place_option_order` with a fresh `ref_id` (UUID). Note the order id
    and the values for the journal (see Trade journal).
