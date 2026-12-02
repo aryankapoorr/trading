@@ -14,7 +14,7 @@ Close (after a sell-to-close is placed):
     "exit_underlying_px":"45.0","exit_sma10":"44.1","exit_rsi14":"79.2",
     "exit_reason":"signal_exit","exit_order_id":"..."}'
 
-exit_reason is one of: signal_exit, dte_time_stop, earnings_proximity,
+exit_reason is one of: signal_exit, take_profit, dte_time_stop, earnings_proximity,
 manual_close, expired, other. Live entries are tagged signal_source=live;
 live delta/IV go in entry_delta_est / entry_iv_est (the same columns the
 backfill estimated).
@@ -27,7 +27,7 @@ COLS = ['trade_id','status','underlying','option_type','strike','expiration','qu
  'entry_dte','entry_underlying_px','entry_sma10','entry_sma30','entry_rsi14','entry_delta_est','entry_iv_est','earnings_before_expiry',
  'entry_rule_match','exit_time_utc','exit_price','exit_proceeds','exit_dte','exit_underlying_px','exit_sma10','exit_rsi14','exit_reason',
  'exit_placed_by','holding_days','pnl','return_pct','rules_version','signal_source','entry_order_id','exit_order_id','notes']
-REASONS = {'signal_exit','dte_time_stop','earnings_proximity','manual_close','expired','other'}
+REASONS = {'signal_exit','take_profit','dte_time_stop','earnings_proximity','manual_close','expired','other'}
 
 def norm_strike(s): return ('%f' % float(s)).rstrip('0').rstrip('.')
 def key(r): return (r['underlying'].upper(), r['option_type'].lower(), norm_strike(r['strike']), r['expiration'])

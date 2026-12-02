@@ -249,7 +249,7 @@ file.
   underlying price, SMA10, SMA30 and RSI14 from step 4, the contract's delta
   and IV from `get_option_quotes`, the ask you paid, and the order id; for an
   exit, the bid, the underlying price, SMA10, RSI14, the order id, and which
-  EXIT trigger fired (`signal_exit`, `dte_time_stop` or
+  EXIT trigger fired (`signal_exit`, `take_profit`, `dte_time_stop` or
   `earnings_proximity`).
 - `rules_version` = `git rev-parse --short HEAD` of this checkout.
 - The journal lives on branch `claude/trade-journal`; `journal/sync.sh`

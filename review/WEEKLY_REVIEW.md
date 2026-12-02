@@ -56,13 +56,18 @@ This runs unattended. Never pause to ask; follow these rules or stop.
    bucket. Also look at the open positions' current value
    (`get_option_positions` + `get_portfolio`) but keep them out of the
    closed-trade stats.
-4. **Look for one change worth testing.** Candidate areas from the first
+4. **Check the take-profit exit** (added Dec 2): list every `take_profit`
+   close since it went live with what it locked in, and for each one replay
+   what the 7-DTE time stop or signal exit would have paid instead
+   (`get_option_historicals`). Report it in the readout even when the sample
+   is too small to act on.
+5. **Look for one change worth testing.** Candidate areas from the first
    readout: exits firing after most of the premium is gone, the 7-DTE time
    stop closing winners, entry DTE and delta, RSI bands. For any candidate,
    replay it on the journal: use `get_option_historicals` (the `option_id` is
    on the order legs) to see what each affected trade would have done under
    the changed rule.
-5. **Apply the evidence bar.** Propose a rule change only if ALL hold:
+6. **Apply the evidence bar.** Propose a rule change only if ALL hold:
    - at least **30 closed trades** in the journal;
    - each side of the comparison (trades the change affects vs. not, or old
      vs. new parameter) has **at least 10 trades**;
@@ -72,11 +77,11 @@ This runs unattended. Never pause to ask; follow these rules or stop.
    - it isn't an idea the owner already declined: check `review/log/` and
      closed-unmerged review PRs, and skip anything declined in the last 4
      weeks unless there are at least 10 new relevant trades since.
-6. **Write the readout** to `review/log/YYYY-MM-DD.md`: sample size, headline
+7. **Write the readout** to `review/log/YYYY-MM-DD.md`: sample size, headline
    stats, what changed since last week, the candidate(s) you tested with
    their replay numbers, and why you did or didn't propose a change. Be blunt
    when the sample is too thin.
-7. **Open or update the PR** (branch `claude/weekly-review-YYYY-MM-DD` from
+8. **Open or update the PR** (branch `claude/weekly-review-YYYY-MM-DD` from
    `main`, base `main`):
    - **With a proposal:** the CLAUDE.md edit, the readout, and the latest
      `journal/trades.csv`. Title `Weekly review: <the change>`. Body: Before /
@@ -86,5 +91,5 @@ This runs unattended. Never pause to ask; follow these rules or stop.
      missing at least 10 closed trades; then it carries just the readout and
      the journal (title `Weekly review: journal sync, no rule change`).
      Otherwise open no PR.
-8. **Finish** with a short summary in the run output: trades reconciled, the
+9. **Finish** with a short summary in the run output: trades reconciled, the
    headline numbers, the PR link or "no PR this week" and why.

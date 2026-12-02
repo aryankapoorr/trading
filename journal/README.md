@@ -32,6 +32,6 @@ SMA30, RSI14, delta, IV), `earnings_before_expiry`, `entry_rule_match`,
 placed_by), `holding_days`, `pnl` ($), `return_pct`, `rules_version` (git
 short SHA of `CLAUDE.md` in force), `signal_source`, order ids, `notes`.
 
-`exit_reason`: `signal_exit`, `dte_time_stop`, `earnings_proximity`,
+`exit_reason`: `signal_exit`, `take_profit`, `dte_time_stop`, `earnings_proximity`,
 `manual_close`, `expired`, `other` (backfill also uses
 `signal_exit_unconfirmed`, see the first readout).
