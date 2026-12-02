@@ -32,8 +32,8 @@ run via Claude Code Routines (cloud-scheduled, no local machine required).
   positions / 3 and twice that per day. At ~$2,000: $300 per contract, 6
   positions, 2 openings per run, 4 per day, $100 reserve. Contracts target moderate delta
   (0.35–0.55), ~21–31 days to expiration.
-- Exit on signal reversal, a 7-day DTE time-stop, or an earnings date within
-  5 days of expiration.
+- Exit on signal reversal, a take-profit once the bid reaches 2x the premium
+  paid, a 7-day DTE time-stop, or an earnings date within 5 days.
 ## Session & order types
 - Options don't support extended-hours trading — orders only place during
   the regular session (9:30am–4pm ET), always as limit orders (ask for buys,
